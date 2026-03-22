@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    animation: fadeInPage 0.8s ease-in-out;
+}
+
+/* Crumpled Paper Background - EDIT THE IMAGE PATH BELOW */
+.crumpled-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e6d7f0 0%, #d4a5e5 50%, #e8d5f2 100%);
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+
+
+/* Responsive Page Container */
+.page-container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Content Box */
+.content-box {
+    background: rgba(255, 240, 255, 0.92);
+    border-radius: 15px;
+    padding: 30px 20px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
+    border: 2px solid rgba(186, 85, 211, 0.3);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOutPage {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* GIF Styling */
+.gif-container {
+    margin: 10px 0;
+    width: 100%;
+    height: auto;
+}
+
+.gif-container img,
+.gif-container video {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Typography */
+.main-text {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6a0dad;
+    margin: 20px 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.sub-text {
+    font-size: 1rem;
+    color: #805bb4;
+    margin: 15px 0 30px 0;
+    line-height: 1.6;
+}
+
+.smooth-font {
+    font-family: 'Georgia', 'Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+}
+
+/* Button Styling */
+.button-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.2);
+    background: linear-gradient(135deg, #e6d7f0, #f0e6ff);
+    border: 2px solid #ba55d3;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.35);
+    background: linear-gradient(135deg, #d4a5e5, #e6d7f0);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-check {
+    color: #28a745;
+}
+
+.btn-x {
+    color: #dc3545;
+}
+
+/* Single Button for Page 3 */
+.button-container-single {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+
+
+/* Flowers Page */
+.flowers-container {
+    text-align: center;
+}
+
+.flowers-title {
+    font-size: 3.5rem;
+    color: #6a0dad;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.flowers-image {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.letter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ba55d3 0%, #9932cc 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+}
+
+.letter-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+}
+
+.letter-button:active {
+    transform: scale(0.95);
+}
+
+/* Letter Page */
+.letter-container {
+    background: rgba(255, 240, 255, 0.95);
+    border: 2px solid #ba55d3;
+    border-radius: 10px;
+    padding: 40px 25px;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.letter-content {
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: left;
+    margin: 20px 0;
+}
+
+.letter-signature {
+    text-align: right;
+    margin-top: 30px;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2rem;
+    color: #ff1493;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content-box {
+        padding: 25px 15px;
+    }
+
+    .main-text {
+        font-size: 1.5rem;
+    }
+
+    .sub-text {
+        font-size: 0.95rem;
+    }
+
+    .gif-container img,
+    .gif-container video {
+        max-width: 250px;
+    }
+
+    .button-container {
+        gap: 20px;
+    }
+
+    .btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container {
+        padding: 15px;
+    }
+
+    .content-box {
+        padding: 20px 15px;
+        border-radius: 10px;
+    }
+
+    .main-text {
+        font-size: 1.3rem;
+    }
+
+    .sub-text {
+        font-size: 0.9rem;
+    }
+
+    .gif-container img,
+    .gif-container video {
+        max-width: 200px;
+    }
+
+    .btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .letter-button {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .letter-container {
+        padding: 25px 15px;
+    }
+
+    .letter-content {
+        font-size: 0.9rem;
+    }
+}

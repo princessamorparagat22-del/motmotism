@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Baby! 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background music -->
+    <audio id="bgMusic">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="crumpled-background"></div>
+    
+    <!-- Music play button -->
+    <button id="playMusicBtn" style="position: fixed; bottom: 20px; left: 20px; padding: 10px 15px; background-color: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 1000;">🎵 Play Music</button>
+    
+    <div class="page-container">
+        <div class="content-box">
+            <div class="gif-container">
+                <!-- Replace 'gif1.gif' with your actual gif file name -->
+                <img src="gif1.gif" alt="Cute gif">
+            </div>
+            
+            <h1 class="main-text">HI BABY!</h1>
+            
+            <p class="sub-text">Ito nalang muna kase medjo takot ako kay tito, gusto mo makita?</p>
+            
+            <div class="button-container">
+                <button class="btn btn-check" onclick="goToPage('page4.html')" title="Yes">✓</button>
+                <button class="btn btn-x" onclick="goToPage('page2.html')" title="No">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        
+        // Restore audio state when page loads
+        window.addEventListener('load', function() {
+            const audioState = sessionStorage.getItem('audioState');
+            const audioTime = sessionStorage.getItem('audioTime');
+            
+            if (audioState === 'playing') {
+                audio.currentTime = parseFloat(audioTime) || 0;
+                audio.play().catch(err => console.log('Play failed:', err));
+                playBtn.textContent = '🎵 Pause Music';
+            } else if (audioTime) {
+                audio.currentTime = parseFloat(audioTime) || 0;
+            }
+        });
+        
+        // Save audio state before navigating away
+        window.addEventListener('beforeunload', function() {
+            sessionStorage.setItem('audioTime', audio.currentTime);
+            sessionStorage.setItem('audioState', audio.paused ? 'paused' : 'playing');
+        });
+        
+        playBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '🎵 Pause Music';
+            } else {
+                audio.pause();
+                playBtn.textContent = '🎵 Play Music';
+            }
+        });
+
+        function goToPage(page) {
+            document.body.style.animation = 'fadeOutPage 0.5s ease-in-out forwards';
+            setTimeout(() => {
+                window.location.href = page;
+            }, 500);
+        }
+    </script>
+</body>
+</html>

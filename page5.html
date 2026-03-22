@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for You 💌</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background music -->
+    <audio id="bgMusic">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music play button -->
+    <button id="playMusicBtn" style="position: fixed; bottom: 20px; left: 20px; padding: 10px 15px; background-color: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 1000;">🎵 Play Music</button>
+
+    <div class="crumpled-background"></div>
+    
+    <div class="page-container">
+        <div class="letter-container">
+            <h2 style="text-align: center; color: #6a0dad; font-family: 'Playfair Display', serif; margin-bottom: 30px; font-size: 3.5rem; font-weight: 700; letter-spacing: 1px;">Happy Monthsary Baby!</h2>
+            
+            <div class="letter-content">
+                <p>
+                    Hi baby,
+                </p>
+                
+                <p>
+                    I just wanted to take a moment to tell you how much you mean to me. 
+                    From the moment na nakita kita sa tricy pauwi, I just knew there was something special
+                    about you that makes me confused about what I truly appreciate about you.
+                </p>
+                
+                <p>
+                    Everytime we meet, you amaze me with what you show me. How you are when you're quiet, sad, jolly, happy, comedic, sunggod sunggod, everything. And I really meant it when I said that I would love all of you cause I think love is not picky. It is loving you as a whole and not just what you show as a first impression.
+                    
+                </p>
+                
+                <p>
+                    I know you've been through a lot, and I want you to know that even though I may not be there physically everytime you feel down, I hope the spirit of our love continues to prosper in your mind and guides you through whatever you're going through.
+                    
+                </p>
+                    I love you, Kieth, I cant emphasize this enough through words, but I hope you can feel it through what I show you. I am genuine when it comes to showing you who I am, and I look forward to spending more time with you.
+                <p>
+                    
+                </p>
+                
+                <p>
+                    I love you to the moon and back, my madam baby.
+                </p>
+                
+                <div class="letter-signature">
+                    Forever yours 💕
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        
+        // Restore audio state when page loads
+        window.addEventListener('load', function() {
+            const audioState = sessionStorage.getItem('audioState');
+            const audioTime = sessionStorage.getItem('audioTime');
+            
+            if (audioState === 'playing') {
+                audio.currentTime = parseFloat(audioTime) || 0;
+                audio.play().catch(err => console.log('Play failed:', err));
+                playBtn.textContent = '🎵 Pause Music';
+            } else if (audioTime) {
+                audio.currentTime = parseFloat(audioTime) || 0;
+            }
+        });
+        
+        // Save audio state before navigating away
+        window.addEventListener('beforeunload', function() {
+            sessionStorage.setItem('audioTime', audio.currentTime);
+            sessionStorage.setItem('audioState', audio.paused ? 'paused' : 'playing');
+        });
+        
+        playBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '🎵 Pause Music';
+            } else {
+                audio.pause();
+                playBtn.textContent = '🎵 Play Music';
+            }
+        });
+    </script>
+</body>
+</html>
